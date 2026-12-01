@@ -1,0 +1,56 @@
+name: Sync Hero Stats
+
+on:
+  # 每 6 小时自动同步一次 Public Repos 与 TokenBoard AI Tokens
+  schedule:
+    - cron: "0 */6 * * *"
+  # 支持在 GitHub Actions 页面一键手动触发
+  workflow_dispatch:
+
+concurrency:
+  group: sync-hero-stats
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Sync live metrics into hero SVGs
+        id: sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/update-hero-stats.mjs
+
+      - name: Validate SVG XML
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/hero-light.svg'); ET.parse('assets/hero-dark.svg')"
+
+      - name: Commit and push updated hero SVGs
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          if git diff --quiet assets/hero-light.svg assets/hero-dark.svg; then
+            echo "No SVG changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/hero-light.svg assets/hero-dark.svg
+          git commit -m "chore: sync hero stats (${{ steps.sync.outputs.repos }} repos, ${{ steps.sync.outputs.tokens }} tokens)"
+          git pull --rebase origin main
+          git push origin HEAD:main

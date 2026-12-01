@@ -29,7 +29,7 @@ Aligned directly with `evepupil`'s product design language on `smem.chaosyn.com`
 
 ## Key Components
 
-- **Split Poster Hero (`assets/hero-*.svg`)**: Left field carries the 9-row pixel wordmark `EVEPUPIL`, role stack, and `$` command bar with a calm blinking block cursor; right field sets a framed `28x28` graphic pixel portrait of `evepupil`'s fox avatar (with gentle 5.2s eye blink) over an Orchid `+` pixel weave; bottom strip renders 4 pixel metric counters (`04`, `66`, `91B`, `MCP`).
+- **Split Poster Hero (`assets/hero-*.svg`)**: Left field carries the 9-row pixel wordmark `EVEPUPIL`, role stack, and `$` command bar with a calm blinking block cursor; right field sets a framed `30x29` graphic pixel portrait of `evepupil`'s glasses fox avatar (with gentle 5.2s eye blink) over an Orchid `+` pixel weave; bottom strip renders 4 pixel metric counters (`04`, live `Public Repos`, live `AI Tokens`, `MCP`), automatically synced via `scripts/update-hero-stats.mjs` and GitHub Actions.
 - **Sharp-Cornered Action Buttons (`assets/btn-*.svg`)**: `0px` radius primary and bordered buttons for `chaosyn.com`, `blog.chaosyn.com`, `smem.chaosyn.com`, and `@evepupil`.
 - **Flush 2x2 Bauhaus Pixel Project Cards (`assets/card-*.svg`)**: Four clickable `49%`-width SVG poster cards (`NextDevTpl`, `CloudMind`, `SMem`, `DeverDesk`), each topped with a distinct orthogonal pixel weave header band and a `16x16` geometric pixel emblem, avoiding GitHub's default table borders.
 - **Single Telemetry Card (`TokenBoard`)**: Framed under a matching `(telemetry)` rule at native `520px` resolution.
